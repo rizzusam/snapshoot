@@ -110,7 +110,7 @@ const weddingInclusions = (events) => [
   '4 hours of shoot per event',
   'Professional Snapshoot creator',
   'Edited on the spot',
-   'Edited on the spot',
+  'Shot on Iphone',
   'Mandatory Snapshoot logo watermark on all delivered reels',
   'Candid moments coverage',
   'Raw footage on request',
