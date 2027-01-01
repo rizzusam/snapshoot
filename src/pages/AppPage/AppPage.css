@@ -1,0 +1,27 @@
+.app-pg { position: relative; min-height: 100svh; overflow: hidden; display: flex; flex-direction: column; }
+.app-pg__hero { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; padding-top: calc(var(--nav-h) + clamp(60px, 10vh, 120px)); padding-bottom: 40px; }
+.app-pg__title { font-size: clamp(64px, 11vw, 190px); letter-spacing: -0.065em; line-height: 0.9; }
+.app-pg__lead { max-width: 40ch; }
+.app-pg__count { display: flex; gap: clamp(16px, 4vw, 56px); margin-top: 8px; }
+.app-pg__unit { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.app-pg__num { font-family: var(--font-display); font-weight: 700; font-size: clamp(44px, 6vw, 96px); letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.app-pg__form { display: flex; gap: 8px; width: min(460px, 100%); margin-top: 12px; }
+.app-pg__input { flex: 1; min-width: 0; height: 54px; padding: 0 22px; border-radius: 999px; background: var(--text); color: var(--bg); border: 0; font-size: 15px; }
+.app-pg__input:focus { outline: 2px solid var(--red); outline-offset: 2px; }
+.app-pg__btn { display: inline-flex; align-items: center; gap: 8px; height: 54px; padding: 0 22px; border-radius: 999px; background: var(--red); color: #fff; font-family: var(--font-display); font-weight: 500; white-space: nowrap; transition: transform 0.4s var(--ease-out); }
+.app-pg__btn:hover { transform: translateY(-2px); }
+.app-pg__err { color: var(--red); font-size: 14px; }
+.app-pg__hint { color: var(--text-3); }
+
+.app-pg__tapes { position: relative; height: clamp(160px, 22vh, 220px); }
+.app-pg__tape { position: absolute; left: -10%; right: -10%; padding: 12px 0; }
+.app-pg__tape .marquee__item { font-size: clamp(16px, 1.6vw, 22px); font-weight: 700; }
+.app-pg__tape--a { top: 30%; background: var(--red); color: #fff; transform: rotate(-4deg); z-index: 2; }
+.app-pg__tape--a .marquee__sep, .app-pg__tape--a .marquee__item { color: #fff; }
+.app-pg__tape--b { top: 38%; background: var(--text); color: var(--bg); transform: rotate(3deg); }
+.app-pg__tape--b .marquee__sep, .app-pg__tape--b .marquee__item { color: var(--bg); }
+
+@media (max-width: 599px) {
+  .app-pg__form { flex-direction: column; }
+  .app-pg__btn { justify-content: center; }
+}

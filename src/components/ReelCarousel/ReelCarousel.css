@@ -1,0 +1,25 @@
+.rcar { padding-bottom: clamp(56px, 7vw, 96px); }
+.rcar__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.rcar__pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.rcar__pill {
+  display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--line-strong); font-family: var(--font-display); font-size: 14px; color: var(--text-2);
+  transition: background 0.4s, color 0.4s, border-color 0.4s;
+}
+.rcar__pill:hover { color: var(--text); border-color: var(--text-3); }
+.rcar__pill.is-active { background: var(--text); color: var(--bg); border-color: var(--text); }
+.rcar__nav { display: flex; gap: 8px; }
+.rcar__nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; transition: background 0.4s, color 0.4s; }
+.rcar__nav button:hover { background: var(--text); color: var(--bg); }
+
+.rcar__viewport { overflow: hidden; padding-inline: var(--gutter); cursor: grab; }
+.rcar__viewport:active { cursor: grabbing; }
+.rcar__track { display: flex; gap: 16px; width: max-content; touch-action: pan-y; }
+.rcar__item { width: clamp(200px, 21vw, 300px); flex: none; }
+.rcar__card { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; background: var(--bg-3); border: 1px solid var(--line); text-align: left; }
+.rcar__card .smart-media { position: absolute; inset: 0; transition: transform 1s var(--ease-out); }
+.rcar__card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.75)); pointer-events: none; }
+.rcar__meta { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 4px; }
+.rcar__meta strong { font-family: var(--font-display); font-weight: 600; font-size: 18px; letter-spacing: -0.03em; }
+@media (hover: hover) { .rcar__card:hover .smart-media { transform: scale(1.05); } }
+@media (max-width: 599px) { .rcar__item { width: 62vw; } .rcar__nav { display: none; } }

@@ -1,0 +1,10 @@
+.nf { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 28px; padding-top: var(--nav-h); }
+.nf__frame { position: absolute; inset: calc(var(--nav-h) + 24px) var(--gutter) 24px; pointer-events: none; }
+.nf__frame span { position: absolute; width: 22px; height: 22px; border: 0 solid var(--line-strong); }
+.nf__frame span:nth-child(1) { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.nf__frame span:nth-child(2) { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.nf__frame span:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.nf__frame span:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+.nf__code { display: inline-flex; align-items: center; gap: 8px; color: var(--text); }
+.nf__code i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+.nf__title { font-size: var(--fs-h1); letter-spacing: -0.06em; }

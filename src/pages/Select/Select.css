@@ -1,0 +1,34 @@
+.slp { background: #060504; color: #efe6d4; }
+.slp .sel { padding-top: clamp(160px, 20vw, 260px); }
+.slp .sel__veil { display: none; }
+
+.slp__chapters { padding-block: clamp(96px, 12vw, 180px); }
+.slp__intro { font-family: var(--font-serif); font-size: clamp(30px, 3.6vw, 56px); line-height: 1.15; max-width: 22ch; color: #f3ecdf; margin-bottom: clamp(56px, 7vw, 100px); }
+.slp__chapter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(201, 168, 106, 0.25); }
+.slp__chapter { padding: 32px 32px 0 0; display: flex; flex-direction: column; gap: 16px; }
+.slp__chapter + .slp__chapter { padding-left: 32px; border-left: 1px solid rgba(201, 168, 106, 0.18); }
+.slp__n { font-family: var(--font-serif); font-size: 22px; color: var(--gold); }
+.slp__chapter h3 { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.01em; font-size: clamp(30px, 2.8vw, 42px); color: #f3ecdf; }
+.slp__chapter p { color: rgba(239, 230, 212, 0.68); font-size: 16px; line-height: 1.7; }
+
+.slp__film-wrap { padding: 0 var(--gutter); }
+.slp__film { position: relative; height: 90svh; overflow: hidden; clip-path: inset(0); }
+.slp__film-inner { position: absolute; inset: 0; will-change: transform; }
+
+.slp__exp-wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; padding-block: clamp(96px, 12vw, 180px); }
+.slp__h2 { grid-column: 1 / span 6; font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.01em; line-height: 1.02; font-size: clamp(40px, 5vw, 80px); color: #f3ecdf; }
+.slp__exp { grid-column: 8 / -1; border-top: 1px solid rgba(201, 168, 106, 0.25); }
+.slp__exp li { padding: 18px 0; border-bottom: 1px solid rgba(201, 168, 106, 0.18); font-family: var(--font-serif); font-size: clamp(22px, 2vw, 30px); }
+
+.slp__cta { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; padding-block: clamp(96px, 12vw, 180px); border-top: 1px solid rgba(201, 168, 106, 0.2); }
+.slp__cta-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.slp__cta-title { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.01em; line-height: 0.98; font-size: clamp(52px, 8vw, 140px); color: #f3ecdf; }
+.slp__cta-title em { font-style: normal; color: var(--gold); }
+.slp__cta p { color: rgba(239, 230, 212, 0.7); max-width: 44ch; }
+
+@media (max-width: 899px) {
+  .slp__chapter-grid { grid-template-columns: 1fr; }
+  .slp__chapter, .slp__chapter + .slp__chapter { padding: 28px 0; border-left: 0; border-bottom: 1px solid rgba(201, 168, 106, 0.18); }
+  .slp__film { height: 70svh; }
+  .slp__h2, .slp__exp { grid-column: 1 / -1; }
+}

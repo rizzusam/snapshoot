@@ -1,0 +1,24 @@
+.intro-v {
+  position: fixed; inset: 0; z-index: 10000; background: #000; overflow: hidden;
+  display: grid; place-items: center;
+  clip-path: inset(0% 0% 0% 0%); will-change: clip-path;
+}
+.intro-v__video {
+  display: block; width: 100vw; height: 100svh; object-fit: contain; background: #000;
+  opacity: 0; transition: opacity 0.15s ease;
+}
+.intro-v.is-ready .intro-v__video { opacity: 1; }
+
+.intro-v__skip {
+  position: absolute; right: clamp(16px, 3vw, 40px); bottom: max(20px, env(safe-area-inset-bottom));
+  color: rgba(245, 245, 245, 0.55); padding: 10px 4px; transition: color 0.3s;
+  opacity: 0; animation: intro-skip-in 0.5s ease 0.9s forwards;
+}
+.intro-v__skip:hover { color: #fff; }
+@keyframes intro-skip-in { to { opacity: 1; } }
+
+/* Portrait screens: the video is landscape with black edges. Enlarge it through layout size
+   (not a CSS transform) so the browser draws it from the full-resolution source and stays sharp. */
+@media (orientation: portrait) {
+  .intro-v__video { width: 160vw; max-width: none; height: auto; aspect-ratio: 16 / 9; }
+}

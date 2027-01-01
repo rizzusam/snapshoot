@@ -1,0 +1,4 @@
+@media (prefers-reduced-motion: no-preference) {
+  .route-enter { animation: route-in 160ms ease-out; }
+  @keyframes route-in { from { opacity: .76 } to { opacity: 1 } }
+}

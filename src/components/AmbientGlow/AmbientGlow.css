@@ -1,0 +1,18 @@
+.ambient { position: fixed; inset: 0; z-index: 5; pointer-events: none; mix-blend-mode: screen; transition: opacity 1.2s var(--ease-out); overflow: hidden; }
+.ambient.is-hidden { opacity: 0; }
+.ambient__a, .ambient__b { position: absolute; border-radius: 50%; will-change: transform; }
+.ambient__a {
+  width: 75vw; aspect-ratio: 1; right: -38vw; top: 8vh;
+  background: radial-gradient(closest-side, rgba(255, 52, 24, 0.26), rgba(255, 36, 36, 0.08) 55%, transparent 75%);
+  animation: ambient-a 18s ease-in-out infinite alternate;
+}
+.ambient__b {
+  width: 55vw; aspect-ratio: 1; left: -30vw; bottom: -30vh;
+  background: radial-gradient(closest-side, rgba(255, 36, 36, 0.1), transparent 70%);
+  animation: ambient-b 24s ease-in-out infinite alternate;
+}
+@keyframes ambient-a { to { transform: translate3d(-6vw, 14vh, 0) scale(1.12); } }
+@keyframes ambient-b { to { transform: translate3d(8vw, -10vh, 0) scale(1.1); } }
+@media (max-width: 899px) {
+  .ambient__a { width: 130vw; right: -80vw; top: 4vh; }
+}

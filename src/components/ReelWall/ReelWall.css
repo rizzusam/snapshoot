@@ -1,0 +1,43 @@
+.rwall { position: relative; padding-block: clamp(40px, 6vw, 80px) clamp(80px, 10vw, 140px); overflow: hidden; }
+.rwall__stage { position: relative; height: clamp(520px, 92vh, 960px); perspective: 1600px; perspective-origin: 50% 20%; }
+.rwall__plane {
+  position: absolute; left: 50%; top: 0; width: max(1400px, 118vw); translate: -50% 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 22px);
+  transform-origin: 50% 30%; transform-style: preserve-3d; will-change: transform;
+  transform: rotateX(30deg) rotateZ(-7deg) scale(0.9);
+}
+.rwall__col { display: flex; flex-direction: column; gap: clamp(12px, 1.4vw, 22px); will-change: transform; }
+.rwall__col:nth-child(2n) { margin-top: 12%; }
+.rwall__card {
+  position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; overflow: hidden;
+  background: var(--bg-3); border: 1px solid rgba(245, 245, 245, 0.08);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+  transition: transform 0.7s var(--ease-out), border-color 0.4s;
+}
+.rwall__card .smart-media { position: absolute; inset: 0; }
+.rwall__label {
+  position: absolute; left: 12px; bottom: 12px; right: 12px; text-align: left; color: var(--text);
+  opacity: 0; translate: 0 8px; transition: opacity 0.4s, translate 0.5s var(--ease-out);
+}
+@media (hover: hover) {
+  .rwall__card:hover { transform: translateZ(40px) scale(1.02); border-color: var(--red); }
+  .rwall__card:hover .rwall__label { opacity: 1; translate: 0 0; }
+}
+.rwall__fade {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 52%, var(--bg) 96%),
+    linear-gradient(90deg, var(--bg) 0%, transparent 16%, transparent 84%, var(--bg) 100%);
+}
+.rwall__copy {
+  position: relative; z-index: 2; margin-top: clamp(-260px, -22vh, -140px);
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px;
+}
+.rwall__title { max-width: 12em; }
+.rwall__sub { max-width: 44ch; }
+
+@media (max-width: 899px) {
+  .rwall__stage { height: 560px; perspective: 900px; }
+  .rwall__plane { width: 190vw; }
+  .rwall__copy { margin-top: -150px; }
+}

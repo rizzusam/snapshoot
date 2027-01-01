@@ -1,0 +1,9 @@
+.reveal__line { display: block; }
+.reveal__mask { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.reveal__mask--word { display: inline-block; vertical-align: top; }
+.reveal__inner { display: inline-block; will-change: transform; }
+.reveal--lines .reveal__inner { display: block; }
+.reveal--scrub .reveal__mask { overflow: visible; }
+.reveal--accent-red .reveal__accent { color: var(--red); }
+.reveal--accent-gold .reveal__accent { color: var(--gold); }
+.reveal--accent-muted .reveal__accent { color: var(--text-3); }

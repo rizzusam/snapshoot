@@ -1,0 +1,14 @@
+.bk__layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 56px; align-items: start; padding-bottom: clamp(96px, 12vw, 160px); }
+.bk__aside { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 24px; position: sticky; top: calc(var(--nav-h) + 40px); }
+.bk__title { font-size: clamp(44px, 5vw, 84px); }
+.bk__lead { font-size: 16px; max-width: 36ch; }
+.bk__how { border-top: 1px solid var(--line); }
+.bk__how li { display: flex; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.bk__contact { display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+.bk__contact a { align-self: flex-start; border-bottom: 1px solid var(--line-strong); }
+.bk__contact a:hover { border-color: var(--text); }
+.bk__form { grid-column: 6 / -1; }
+
+@media (max-width: 999px) {
+  .bk__aside, .bk__form { grid-column: 1 / -1; position: static; }
+}

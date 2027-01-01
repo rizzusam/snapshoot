@@ -1,0 +1,87 @@
+/**
+ * Blog articles. Each article body is an array of blocks:
+ *   { type: 'p', text }  { type: 'h2', text }  { type: 'list', items: [] }  { type: 'quote', text }
+ */
+const blogs = [
+  {
+    slug: 'how-instant-reel-creation-works',
+    title: 'How Instant Reel Creation Works',
+    excerpt: 'From the moment your creator arrives to the second your reel lands on your phone — a behind-the-scenes look at the Snapshoot workflow.',
+    category: 'Behind the Scenes',
+    date: '2026-12-01',
+    readTime: '5 min read',
+    hue: 0,
+    body: [
+      { type: 'p', text: 'Traditional shoots follow a long road: capture the day, hand over memory cards, wait for an editor to find time, review, revise, and finally receive your video weeks later. By then, the moment has passed and the excitement has faded. Instant reel creation flips that timeline on its head.' },
+      { type: 'h2', text: 'Capture with the edit in mind' },
+      { type: 'p', text: 'A Snapshoot creator does not simply record everything and hope for the best. They shoot with the final reel already in mind — collecting openers, reactions, details and transitions as the event unfolds. This intentional approach is what makes fast editing possible without sacrificing quality.' },
+      { type: 'h2', text: 'Editing on the spot' },
+      { type: 'p', text: 'Modern mobile devices are powerful enough to handle professional-grade colour, cuts and audio. Our creators edit while the energy is still in the room, selecting the strongest clips, cutting to music and finishing the reel with consistent colour and pacing.' },
+      { type: 'list', items: ['Shot selection focused on emotion and movement', 'Music-led cuts built for short-form platforms', 'Colour and exposure balanced for phone screens', 'Formats ready for Reels, Stories and Shorts'] },
+      { type: 'h2', text: 'Delivered while it still matters' },
+      { type: 'p', text: 'The real value of instant content is timing. Sharing a reel while guests are still celebrating, or while a launch is still trending, gives your moment a second life online. That is the experience Snapshoot is built around.' },
+      { type: 'quote', text: 'The best time to share a moment is while you are still living it.' },
+    ],
+  },
+  {
+    slug: 'wedding-content-creation-trends',
+    title: 'Wedding Content Creation Trends',
+    excerpt: 'Couples now want their wedding to feel as good on their phones as it did in person. Here is what is shaping wedding content today.',
+    category: 'Weddings',
+    date: '2026-11-18',
+    readTime: '6 min read',
+    hue: 352,
+    body: [
+      { type: 'p', text: 'Wedding photography and cinematography are not going anywhere — but alongside them, a new role has emerged: the content creator. Couples want a dedicated person capturing the candid, vertical, share-ready side of their celebration.' },
+      { type: 'h2', text: 'Vertical first' },
+      { type: 'p', text: 'Most wedding content is now watched on phones. Shooting natively in 9:16 means nothing important gets cropped out later, and every frame is composed for the screen people will actually see it on.' },
+      { type: 'h2', text: 'Candid over choreographed' },
+      { type: 'p', text: 'The laughter during getting-ready, the nervous moment before the entry, the friends dancing a little too hard — these unscripted moments are often the ones that resonate most. A creator who blends into the celebration captures them naturally.' },
+      { type: 'h2', text: 'Same-day sharing' },
+      { type: 'p', text: 'Couples increasingly want a teaser or highlight reel before the night is over, so family members who could not attend can feel part of the day in real time.' },
+      { type: 'list', items: ['Getting-ready and first-look reels', 'Guest reaction and dance-floor edits', 'Detail shots of décor, outfits and jewellery', 'Short teasers to share before the full film arrives'] },
+      { type: 'p', text: 'Content creation works best as a complement to your photographer and videographer, not a replacement. Together, they give you both the timeless archive and the moments you want to share today.' },
+    ],
+  },
+  {
+    slug: 'why-brands-need-short-form-videos',
+    title: 'Why Brands Need Short-Form Videos',
+    excerpt: 'Short-form video has become one of the most direct ways for brands to be discovered. Here is why — and how to make it sustainable.',
+    category: 'Brands',
+    date: '2026-11-04',
+    readTime: '4 min read',
+    hue: 220,
+    body: [
+      { type: 'p', text: 'Social platforms reward video that hooks viewers quickly and keeps them watching. For businesses, this has made short-form content one of the most accessible ways to reach new audiences without a large production budget.' },
+      { type: 'h2', text: 'People buy from people' },
+      { type: 'p', text: 'Short videos let customers see the faces, spaces and craft behind a brand. A thirty-second reel of your team at work can communicate more trust than a polished banner ever could.' },
+      { type: 'h2', text: 'Consistency beats perfection' },
+      { type: 'p', text: 'The brands that grow on social media tend to post regularly. The challenge is that consistent, good-looking content takes time that most business owners do not have. Booking a creator for regular sessions turns content into a reliable routine rather than a last-minute scramble.' },
+      { type: 'list', items: ['Product reveals and launches', 'Behind-the-scenes and process videos', 'Event and pop-up coverage', 'Customer experience and walkthrough reels'] },
+      { type: 'h2', text: 'Make every shoot go further' },
+      { type: 'p', text: 'A single well-planned shoot can produce several reels, stories and stills. Planning your hooks and messages in advance helps you get the most from every session.' },
+    ],
+  },
+  {
+    slug: 'how-to-prepare-for-your-first-shoot',
+    title: 'How to Prepare for Your First Shoot',
+    excerpt: 'A few simple steps before your creator arrives can make a big difference to the final reel. Here is a practical checklist.',
+    category: 'Guides',
+    date: '2026-10-21',
+    readTime: '5 min read',
+    hue: 30,
+    body: [
+      { type: 'p', text: 'Your first content shoot should feel exciting, not stressful. A little preparation helps your creator focus on what matters most — capturing you at your best.' },
+      { type: 'h2', text: 'Share the plan' },
+      { type: 'p', text: 'Let your creator know the schedule, the key moments you do not want missed and the people who matter most. For an event, a simple run-of-show is enough. For a brand shoot, list the products or messages you want to highlight.' },
+      { type: 'h2', text: 'Collect references' },
+      { type: 'p', text: 'Save a few reels you love. References help communicate the mood, pacing and style you are after far better than words alone.' },
+      { type: 'list', items: ['Confirm the date, time and exact venue', 'Check lighting — daylight and warm indoor light work beautifully', 'Keep outfits and props ready in advance', 'Choose a song or mood if you have a preference', 'Let guests or staff know a creator will be filming'] },
+      { type: 'h2', text: 'Relax and be present' },
+      { type: 'p', text: 'The most natural content comes from people who are enjoying the moment. Once the plan is set, trust your creator and live the day — capturing it is their job.' },
+      { type: 'quote', text: 'Plan the moments, then forget the camera is there.' },
+    ],
+  },
+]
+
+export default blogs

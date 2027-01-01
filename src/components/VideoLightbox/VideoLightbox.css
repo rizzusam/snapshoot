@@ -1,0 +1,50 @@
+.lightbox {
+  position: fixed; inset: 0; z-index: 8000;
+  display: grid; grid-template-rows: auto 1fr auto;
+  padding: clamp(12px, 2.4vw, 32px);
+  gap: clamp(12px, 2vw, 24px);
+}
+.lightbox__backdrop { position: absolute; inset: 0; background: rgba(4, 4, 4, 0.96); }
+
+.lightbox__top, .lightbox__controls, .lightbox__stage { position: relative; z-index: 1; }
+.lightbox__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; transition: opacity 0.4s; }
+.lightbox__info { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.lightbox__rec { width: 7px; height: 7px; border-radius: 50%; background: var(--red); animation: rec-blink 1.2s steps(2) infinite; flex: none; }
+.lightbox__title { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lightbox__close {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--line-strong); transition: background 0.3s, border-color 0.3s, transform 0.5s var(--ease-out); flex: none;
+}
+.lightbox__close:hover { background: var(--text); color: var(--bg); transform: rotate(90deg); }
+
+.lightbox__stage {
+  justify-self: center; align-self: center;
+  width: min(100%, calc((100svh - 190px) * 16 / 9));
+  aspect-ratio: 16 / 9; background: #000; overflow: hidden;
+}
+.lightbox__stage--portrait { width: min(100%, calc((100svh - 190px) * 9 / 16)); aspect-ratio: 9 / 16; }
+.lightbox__stage .media-fallback { position: absolute; }
+.lightbox__video { width: 100%; height: 100%; object-fit: contain; background: #000; cursor: pointer; }
+
+.lightbox__controls {
+  display: flex; align-items: center; gap: clamp(10px, 1.6vw, 20px);
+  width: min(100%, 980px); justify-self: center; transition: opacity 0.4s;
+}
+.lightbox.is-idle .lightbox__controls, .lightbox.is-idle .lightbox__top { opacity: 0; }
+.lightbox__btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; transition: background 0.3s; flex: none; }
+.lightbox__btn:hover { background: rgba(245, 245, 245, 0.1); }
+.lightbox__time { min-width: 44px; color: var(--text); }
+.lightbox__bar { flex: 1; height: 24px; position: relative; cursor: pointer; display: flex; align-items: center; }
+.lightbox__bar::before { content: ''; position: absolute; left: 0; right: 0; height: 1px; background: var(--line-strong); }
+.lightbox__bar-fill { position: absolute; left: 0; right: 0; height: 2px; background: var(--red); transform-origin: left; }
+
+@keyframes rec-blink { 50% { opacity: 0.15; } }
+
+@media (max-width: 600px) {
+  .lightbox__btn--fs { display: none; }
+  .lightbox__stage { width: 100%; }
+  .lightbox__stage--portrait { width: min(100%, calc((100svh - 190px) * 9 / 16)); }
+}
+.lightbox__nav { display:flex; margin-left:auto; gap:6px }
+.lightbox__nav button:hover { transform:none }
+@media(max-width:600px){.lightbox__info .mono{display:none}.lightbox__top{gap:6px}.lightbox__close{width:40px;height:40px}}
