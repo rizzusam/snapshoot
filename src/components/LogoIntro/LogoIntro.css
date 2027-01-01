@@ -1,24 +1,95 @@
+
 .intro-v {
-  position: fixed; inset: 0; z-index: 10000; background: #000; overflow: hidden;
-  display: grid; place-items: center;
-  clip-path: inset(0% 0% 0% 0%); will-change: clip-path;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #000;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  clip-path: inset(0% 0% 0% 0%);
+  will-change: clip-path;
 }
+
 .intro-v__video {
-  display: block; width: 100vw; height: 100svh; object-fit: contain; background: #000;
-  opacity: 0; transition: opacity 0.15s ease;
+  display: block;
+  width: 100vw;
+  height: 100svh;
+  object-fit: contain;
+  object-position: center center;
+  background: #000;
+  opacity: 0;
+  transition: opacity 0.15s ease;
 }
-.intro-v.is-ready .intro-v__video { opacity: 1; }
+
+.intro-v.is-ready .intro-v__video {
+  opacity: 1;
+}
 
 .intro-v__skip {
-  position: absolute; right: clamp(16px, 3vw, 40px); bottom: max(20px, env(safe-area-inset-bottom));
-  color: rgba(245, 245, 245, 0.55); padding: 10px 4px; transition: color 0.3s;
-  opacity: 0; animation: intro-skip-in 0.5s ease 0.9s forwards;
+  position: absolute;
+  right: clamp(16px, 3vw, 40px);
+  bottom: max(20px, env(safe-area-inset-bottom));
+  color: rgba(245, 245, 245, 0.55);
+  padding: 10px 4px;
+  transition: color 0.3s;
+  opacity: 0;
+  animation: intro-skip-in 0.5s ease 0.9s forwards;
 }
-.intro-v__skip:hover { color: #fff; }
-@keyframes intro-skip-in { to { opacity: 1; } }
 
-/* Portrait screens: the video is landscape with black edges. Enlarge it through layout size
-   (not a CSS transform) so the browser draws it from the full-resolution source and stays sharp. */
+.intro-v__skip:hover {
+  color: #fff;
+}
+
+@keyframes intro-skip-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mobile portrait screens */
 @media (orientation: portrait) {
-  .intro-v__video { width: 160vw; max-width: none; height: auto; aspect-ratio: 16 / 9; }
+  .intro-v {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+
+  .intro-v__video {
+    width: 100vw;
+    max-width: 100%;
+    height: 100svh;
+    object-fit: contain;
+    object-position: center center;
+    aspect-ratio: auto;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+  .intro-v__video {
+    width: 100vw;
+    height: 100svh;
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  .intro-v__skip {
+    right: 18px;
+    bottom: max(20px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .intro-v__video {
+    transition: none;
+  }
+
+  .intro-v__skip {
+    animation: none;
+    opacity: 1;
+  }
 }
